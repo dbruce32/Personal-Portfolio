@@ -7,7 +7,6 @@ import styles from './page.module.css';
 interface SkillCategory {
   title: string;
   blurb: string;
-  usedIn?: string;
   skills: string[];
 }
 
@@ -25,50 +24,55 @@ const categories: SkillCategory[] = [
   {
     title: 'Frontend',
     blurb: 'Data-heavy web apps and dashboards.',
-    usedIn: 'Walmart dashboard, PogoDB, MSM Lookup, News2Lang',
     skills: ['React', 'Next.js', 'Redux', 'Tailwind CSS'],
   },
   {
     title: 'Backend & Mobile',
     blurb: 'Services, APIs, and an Android app.',
-    usedIn: 'Walmart microservices, PogoDB API, WanderSync',
     skills: ['Spring Boot', 'Node.js', 'REST APIs', 'Android Studio'],
   },
   {
     title: 'Machine Learning',
-    blurb: 'Computer vision, forecasting, and regression models.',
-    usedIn: 'Aquabots, FishCast, Movie Revenue Prediction',
-    skills: ['PyTorch', 'TensorFlow', 'Keras', 'scikit-learn', 'XGBoost'],
+    blurb: 'Computer vision, forecasting, and classification models.',
+    skills: [
+      'PyTorch',
+      'TensorFlow',
+      'Keras',
+      'scikit-learn',
+      'XGBoost',
+      'CNNs',
+      'LSTMs',
+      'Transfer Learning',
+      'Computer Vision',
+      'Image Preprocessing',
+      'OpenCV',
+      'NLP',
+    ],
   },
   {
     title: 'Data Analysis',
     blurb: 'Cleaning, exploring, and visualizing datasets.',
-    usedIn: 'Movie Revenue Prediction',
-    skills: ['Pandas', 'NumPy', 'Matplotlib', 'Seaborn'],
+    skills: ['Pandas', 'NumPy', 'Matplotlib', 'Seaborn', 'Jupyter'],
   },
   {
     title: 'Generative AI',
     blurb: 'LLM-powered features and agentic tooling.',
-    usedIn: 'MathWorks test generation, News2Lang',
     skills: ['LLM APIs', 'Agentic Workflows', 'Prompt Engineering'],
   },
   {
     title: 'Databases & Cloud',
     blurb: 'Relational, document, and hosted backends.',
-    usedIn: 'PogoDB, News2Lang, WanderSync',
     skills: ['PostgreSQL', 'Supabase', 'Firebase', 'Azure Cosmos DB', 'AWS'],
   },
   {
     title: 'DevOps & CI/CD',
     blurb: 'Containers, pipelines, and automated deploys.',
-    usedIn: 'Walmart, MathWorks, PogoDB, MSM Lookup',
     skills: ['Docker', 'Kubernetes', 'GitHub Actions', 'Jenkins', 'Apache Airflow', 'Maven', 'CMake'],
   },
   {
     title: 'Quality & Workflow',
     blurb: 'Testing, monitoring, and team practices.',
-    usedIn: 'MathWorks C++ testing, PogoDB, this site',
-    skills: ['Jest / Vitest', 'SonarQube', 'Prometheus', 'Git', 'Agile/Scrum', 'LaTeX'],
+    skills: ['Jest', 'Vitest', 'SonarQube', 'Prometheus', 'Git', 'Agile/Scrum', 'LaTeX'],
   },
 ];
 
@@ -110,12 +114,6 @@ export default function SkillsPage() {
                   <p className={styles.blurb}>{category.blurb}</p>
                 </div>
                 <SkillList skills={category.skills} className={styles.rowSkills} />
-                {category.usedIn && (
-                  <p className={styles.usedIn}>
-                    <span className={styles.usedInLabel}>Used in</span>
-                    {category.usedIn}
-                  </p>
-                )}
               </section>
             </li>
           ))}

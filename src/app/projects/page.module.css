@@ -9,7 +9,7 @@
   padding: 3rem 2rem 4rem;
 }
 
-/* Layout: entries stay centered; the section index sits in the right gutter */
+/* Layout: entries stay centered; the section index sits in the left gutter */
 .layout {
   display: grid;
   /* Equal side columns keep the entries centered; each is wide enough for the sidebar */
@@ -45,13 +45,14 @@
 
 /* Section sidebar column (the index itself is the shared SectionNav component) */
 .sidebar {
-  grid-column: 3;
-  grid-row: 2;
+  grid-column: 1;
+  grid-row: 1 / span 2; /* starts level with the page title, then stays in view */
+  justify-self: end; /* hug the content column's left edge */
   position: sticky;
   top: 96px;
   width: 100%;
   max-width: 200px;
-  padding-left: 2.5rem;
+  padding-right: 2.5rem;
 }
 
 /* Sections: title over a dark rule */
@@ -154,6 +155,16 @@
   box-shadow: 8px 8px 0 rgba(67, 97, 238, 0.45);
 }
 
+/* Standalone figure: same frame and hard shadow as the other media; keeps its own shape */
+.figureImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--sub-dark);
+  box-shadow: 6px 6px 0 rgba(67, 97, 238, 0.28);
+  background: #000;
+}
+
 .previewImage {
   display: block;
   width: 100%;
@@ -169,11 +180,6 @@
   color: var(--sub-gray);
 }
 
-.caption::before {
-  content: '↳ ';
-  color: var(--sub-primary);
-}
-
 /* Highlights */
 .highlights {
   list-style: none;
@@ -186,17 +192,22 @@
 
 .highlights li {
   position: relative;
-  padding-left: 1.3rem;
+  padding-left: 1rem;
   font-size: 0.9rem;
   color: var(--sub-gray);
   line-height: 1.6;
 }
 
+/* Small blue dot, matching the section index */
 .highlights li::before {
-  content: '→';
+  content: '';
   position: absolute;
   left: 0;
-  color: var(--sub-primary);
+  top: 0.68em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--sub-primary);
 }
 
 /* My role: an indented note set off by a single rule */
@@ -269,7 +280,7 @@
   text-decoration-color: currentColor;
 }
 
-/* Too narrow for a right gutter: the index becomes a sticky tab row under the title */
+/* Too narrow for a left gutter: the index becomes a sticky tab row under the title */
 @media (max-width: 1100px) {
   .layout {
     grid-template-columns: minmax(0, 1000px);
@@ -279,6 +290,7 @@
   .intro,
   .main,
   .sidebar {
+    justify-self: stretch;
     grid-column: 1;
     grid-row: auto;
   }

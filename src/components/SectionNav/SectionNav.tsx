@@ -21,7 +21,7 @@ interface SectionNavProps {
 const ACTIVE_LINE = 140;
 
 /**
- * "On this page" index. Sits in a sticky right-hand gutter on wide screens and
+ * "On this page" index. Sits in a sticky side gutter on wide screens and
  * collapses to a row of tabs on narrow ones (the page decides where it sits).
  * Highlights the section you're reading, supports one level of sub-sections,
  * and scrolls smoothly on click.
