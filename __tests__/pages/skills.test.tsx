@@ -44,8 +44,12 @@ describe('Skills Page', () => {
     expect(within(screen.getByRole('region', { name: 'Quality & Workflow' })).getByText('Git')).toBeInTheDocument();
   });
 
-  it('shows where each group of skills was used', () => {
+  it('lists machine learning skills and no "Used in" notes', () => {
     render(<SkillsPage />);
-    expect(within(screen.getByRole('region', { name: 'Generative AI' })).getByText(/MathWorks/)).toBeInTheDocument();
+    const ml = within(screen.getByRole('region', { name: 'Machine Learning' }));
+    ['CNNs', 'LSTMs', 'Transfer Learning', 'Computer Vision', 'OpenCV'].forEach((skill) => {
+      expect(ml.getByText(skill)).toBeInTheDocument();
+    });
+    expect(screen.queryByText('Used in')).not.toBeInTheDocument();
   });
 });

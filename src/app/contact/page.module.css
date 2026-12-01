@@ -48,7 +48,7 @@
 
 .channel {
   display: grid;
-  grid-template-columns: 7rem minmax(0, 1fr) auto;
+  grid-template-columns: 7rem minmax(0, 1fr);
   align-items: baseline;
   column-gap: 1.5rem;
   padding: 1.35rem 0;
@@ -99,22 +99,10 @@
   transition: text-decoration-color 0.2s ease, color 0.2s ease;
 }
 
-.channelArrow {
-  font-size: 1.25rem;
-  color: var(--sub-gray);
-  transition: transform 0.2s ease, color 0.2s ease;
-}
-
 .channel:hover .channelLabel,
 .channel:focus-visible .channelLabel {
   color: var(--sub-primary-dark);
   text-decoration-color: currentColor;
-}
-
-.channel:hover .channelArrow,
-.channel:focus-visible .channelArrow {
-  color: var(--sub-primary);
-  transform: translate(3px, -3px);
 }
 
 /* Local time as marginalia under the list */
@@ -264,7 +252,7 @@
   }
 
   .channel {
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr);
     row-gap: 0.15rem;
     padding: 1.1rem 0;
   }

@@ -4,6 +4,7 @@ import Navbar from '@/components/Navbar/Navbar';
 import Footer from '@/components/Footer/Footer';
 import FadeInOnScroll from '@/components/FadeInOnScroll/FadeInOnScroll';
 import SectionNav from '@/components/SectionNav/SectionNav';
+import ZoomableImage from '@/components/ZoomableImage/ZoomableImage';
 import { getAssetPath } from '@/lib/basePath';
 import styles from './page.module.css';
 
@@ -21,6 +22,8 @@ interface Project {
   youtubeId?: string;
   liveUrl?: string;
   previewImage?: string;
+  /** A standalone figure (enlarges on click), e.g. sample data or results. */
+  image?: { src: string; alt: string; caption?: string };
   highlights?: string[];
   tags: string[];
   links: ProjectLink[];
@@ -46,6 +49,11 @@ const current: Project[] = [
     subtitle: 'Georgia Tech VIP Aquabots · Fall 2026',
     description:
       'A computer vision tool that estimates a salmon\'s age from an image of one of its scales. It counts the growth rings (annuli) and sums the freshwater and saltwater years, automating a reading that fisheries biologists normally do by hand under a microscope.',
+    image: {
+      src: '/images/salmon-age-predictor.webp',
+      alt: 'The PWS Salmon Age Predictor web app showing a salmon scale with a heatmap overlay and a predicted age of 1 freshwater year plus 3 saltwater years',
+      caption: 'The age predictor: a heatmap shows which parts of the scale drove each estimate',
+    },
     tags: ['Python', 'Computer Vision', 'Image Processing'],
     links: [],
   },
@@ -87,6 +95,21 @@ const projects: Project[] = [
       { label: 'Site repo', href: 'https://github.com/S-Tier-Devs/pogo-db' },
       { label: 'API repo', href: 'https://github.com/S-Tier-Devs/pogo-db-api' },
     ],
+  },
+  {
+    title: 'Brain Tumor MRI Classification',
+    subtitle: 'Data Science (MATH 4210) · 3-person team · Fall 2025',
+    description:
+      'An open-ended Data Science project in which we developed a range of deep learning models and compared their performance at classifying brain MRI scans into three tumor types (glioma, meningioma, pituitary) or no tumor. A fine-tuned EfficientNetB0 reached 98% accuracy on 653 held-out test scans.',
+    role:
+      'I built the classical baselines (k-nearest neighbors, logistic regression, random forest, and SVM) that the deep learning models were measured against.',
+    image: {
+      src: '/images/brain-tumor-mri-classes.jpg',
+      alt: 'Sample brain MRI scans from the dataset, one from each class: glioma, meningioma, pituitary tumor, and no tumor',
+      caption: 'One sample scan from each of the four classes',
+    },
+    tags: ['Python', 'TensorFlow', 'Keras', 'EfficientNet', 'Transfer Learning', 'scikit-learn'],
+    links: [{ label: 'GitHub', href: 'https://github.com/stevenliii/math4210-group-16' }],
   },
   {
     title: 'MSM Lookup',
@@ -141,7 +164,6 @@ function TextLinks({ links }: { links: ProjectLink[] }) {
         <li key={link.href}>
           <a href={link.href} target="_blank" rel="noopener noreferrer" className={styles.textLink}>
             {link.label}
-            <span aria-hidden="true"> ↗</span>
           </a>
         </li>
       ))}
@@ -199,6 +221,17 @@ function ProjectEntry({ project }: { project: Project }) {
           <figcaption className={styles.caption}>
             {project.liveUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')}
           </figcaption>
+        </figure>
+      )}
+
+      {project.image && (
+        <figure className={styles.media}>
+          <ZoomableImage
+            src={getAssetPath(project.image.src)}
+            alt={project.image.alt}
+            className={styles.figureImage}
+          />
+          {project.image.caption && <figcaption className={styles.caption}>{project.image.caption}</figcaption>}
         </figure>
       )}
 

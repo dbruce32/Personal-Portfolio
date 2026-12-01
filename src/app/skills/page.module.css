@@ -108,12 +108,11 @@
 
 .row {
   display: grid;
-  grid-template-columns: 13rem minmax(0, 1fr) 12rem;
+  grid-template-columns: 13rem minmax(0, 1fr);
   column-gap: 1.5rem;
   align-items: baseline;
   padding: 1.35rem 0;
 }
-
 
 .rowTitle {
   font-size: 1.05rem;
@@ -136,34 +135,11 @@
   line-height: 1.6;
 }
 
-/* Marginalia */
-.usedIn {
-  font-size: 0.78rem;
-  font-style: italic;
-  color: var(--sub-gray);
-  line-height: 1.5;
-}
-
-.usedInLabel {
-  display: block;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-style: normal;
-  font-size: 0.66rem;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--sub-primary);
-  margin-bottom: 0.1rem;
-}
-
 /* Tablet: margin notes drop beneath the skills */
 @media (max-width: 900px) {
   .row {
     grid-template-columns: 11rem minmax(0, 1fr);
     row-gap: 0.6rem;
-  }
-
-  .usedIn {
-    grid-column: 2;
   }
 }
 
@@ -185,10 +161,6 @@
     grid-template-columns: minmax(0, 1fr);
     row-gap: 0.5rem;
     padding: 1.15rem 0;
-  }
-
-  .usedIn {
-    grid-column: 1;
   }
 
   .skillList li {

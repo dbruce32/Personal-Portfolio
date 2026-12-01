@@ -11,7 +11,7 @@
   padding: 3rem 2rem 4rem;
 }
 
-/* Layout: content stays centered; the experience index sits in the right gutter */
+/* Layout: content stays centered; the experience index sits in the left gutter */
 .layout {
   display: grid;
   grid-template-columns: minmax(200px, 1fr) minmax(0, 860px) minmax(200px, 1fr);
@@ -28,15 +28,15 @@
   min-width: 0;
 }
 
-/* Runs alongside everything below the intro (it shares that grid row) */
 .sidebar {
-  grid-column: 3;
-  grid-row: 2;
+  grid-column: 1;
+  grid-row: 1 / span 2; /* starts level with the page title, then stays in view */
+  justify-self: end; /* hug the content column's left edge */
   position: sticky;
   top: 96px;
   width: 100%;
   max-width: 200px;
-  padding-left: 2.5rem;
+  padding-right: 2.5rem;
 }
 
 /* Intro */
@@ -410,12 +410,7 @@
   color: var(--sub-gray);
 }
 
-.rolePhotoCaption::before {
-  content: '↳ ';
-  color: var(--sub-primary);
-}
-
-/* Too narrow for a right gutter: the index becomes a sticky tab row under the intro */
+/* Too narrow for a left gutter: the index becomes a sticky tab row under the intro */
 @media (max-width: 1100px) {
   .layout {
     grid-template-columns: minmax(0, 860px);
@@ -425,6 +420,7 @@
   .introWrap,
   .main,
   .sidebar {
+    justify-self: stretch;
     grid-column: 1;
     grid-row: auto;
   }

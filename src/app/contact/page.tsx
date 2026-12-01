@@ -14,9 +14,9 @@ const contacts = [
 const responses: Record<string, string> = {
   help: 'Available commands: email, linkedin, github, about, clear',
   about: 'CS + Math @ Georgia Tech. Building software, analyzing data, always learning.',
-  email: '→ dylanbruce.cs@gmail.com',
-  linkedin: '→ linkedin.com/in/dylangbruce',
-  github: '→ github.com/dbruce32',
+  email: 'dylanbruce.cs@gmail.com',
+  linkedin: 'linkedin.com/in/dylangbruce',
+  github: 'github.com/dbruce32',
 };
 
 const WELCOME = 'Type "help" to see available commands.';
@@ -90,9 +90,6 @@ export default function ContactPage() {
                   <span className={styles.channelValue}>
                     <i className={`${c.icon} ${styles.channelIcon}`} aria-hidden="true"></i>
                     <span className={styles.channelLabel}>{c.label}</span>
-                  </span>
-                  <span className={styles.channelArrow} aria-hidden="true">
-                    {c.command === 'email' ? '→' : '↗'}
                   </span>
                 </a>
               </li>

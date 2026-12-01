@@ -91,10 +91,33 @@ describe('Projects Page', () => {
     expect(document.getElementById('past')).toHaveTextContent('PogoDB');
   });
 
+  it('renders the brain tumor classification project under Past Projects', () => {
+    render(<ProjectsPage />);
+    const past = screen.getByRole('region', { name: 'Past Projects' });
+    expect(within(past).getByRole('heading', { level: 3, name: 'Brain Tumor MRI Classification' })).toBeInTheDocument();
+    expect(within(past).getByText(/98% accuracy on 653 held-out test scans/)).toBeInTheDocument();
+    expect(within(past).getByRole('button', { name: /Enlarge photo: Sample brain MRI scans/ })).toBeInTheDocument();
+    expect(within(past).getByAltText(/Sample brain MRI scans/)).toHaveAttribute('src', '/images/brain-tumor-mri-classes.jpg');
+    const repoLinks = within(past).getAllByRole('link', { name: 'GitHub' }).map((l) => l.getAttribute('href'));
+    expect(repoLinks).toContain('https://github.com/stevenliii/math4210-group-16');
+  });
+
+  it('shows the salmon age predictor screenshot under Current', () => {
+    render(<ProjectsPage />);
+    const current = screen.getByRole('region', { name: 'Current' });
+    expect(within(current).getByRole('button', { name: /Enlarge photo: The PWS Salmon Age Predictor/ })).toBeInTheDocument();
+    expect(within(current).getByAltText(/PWS Salmon Age Predictor/)).toHaveAttribute('src', '/images/salmon-age-predictor.webp');
+  });
+
   it('renders GitHub links', () => {
     render(<ProjectsPage />);
-    const links = screen.getAllByRole('link', { name: 'GitHub' });
-    expect(links[0]).toHaveAttribute('href', 'https://github.com/dbruce32/ARC-Prize-DSL-Solver');
-    expect(links[1]).toHaveAttribute('href', 'https://github.com/dbruce32/Movie-Success-Prediction');
+    const hrefs = screen.getAllByRole('link', { name: 'GitHub' }).map((l) => l.getAttribute('href'));
+    expect(hrefs).toEqual(
+      expect.arrayContaining([
+        'https://github.com/dbruce32/ARC-Prize-DSL-Solver',
+        'https://github.com/dbruce32/Movie-Success-Prediction',
+        'https://github.com/stevenliii/math4210-group-16',
+      ])
+    );
   });
 });

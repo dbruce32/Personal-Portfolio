@@ -92,17 +92,10 @@
 
 .currentlyList li {
   position: relative;
-  padding: 0.65rem 0 0.65rem 1.4rem;
+  padding: 0.65rem 0;
   font-size: 0.95rem;
   color: var(--sub-dark);
   border-bottom: 1px solid rgba(20, 33, 61, 0.12);
-}
-
-.currentlyList li::before {
-  content: '→';
-  position: absolute;
-  left: 0;
-  color: var(--sub-primary);
 }
 
 .clockRow {

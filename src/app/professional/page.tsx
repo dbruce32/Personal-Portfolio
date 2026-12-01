@@ -230,17 +230,17 @@ export default function ProfessionalPage() {
               <ul className={styles.actions}>
                 <li>
                   <a href={resume} target="_blank" rel="noopener noreferrer" className={styles.textLink}>
-                    View resume <span aria-hidden="true">↗</span>
+                    View resume
                   </a>
                 </li>
                 <li>
                   <a href={resume} className={styles.textLink} download>
-                    Download PDF <span aria-hidden="true">↓</span>
+                    Download PDF
                   </a>
                 </li>
                 <li>
                   <a href="https://www.linkedin.com/in/dylangbruce" target="_blank" rel="noopener noreferrer" className={styles.textLink}>
-                    LinkedIn <span aria-hidden="true">↗</span>
+                    LinkedIn
                   </a>
                 </li>
               </ul>
